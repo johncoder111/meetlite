@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>MeetLite — WebRTC Demo (Chat + Screen Share)</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="container">
+  <h1>MeetLite — WebRTC Demo</h1>
+  <p class="muted">Works in two browser tabs (same computer) via BroadcastChannel, or by manually exchanging the SDP text for remote peers.</p>
+
+  <section class="card">
+    <div class="controls">
+      <button id="startLocalBtn">Start Camera</button>
+      <button id="shareScreenBtn">Share Screen</button>
+      <button id="createOfferBtn">Create Offer</button>
+      <button id="createAnswerBtn">Create Answer</button>
+      <button id="hangupBtn">Hang Up</button>
+    </div>
+
+    <div class="row">
+      <div>
+        <h3>Your Video</h3>
+        <video id="localVideo" autoplay playsinline muted></video>
+      </div>
+      <div>
+        <h3>Remote Video</h3>
+        <video id="remoteVideo" autoplay playsinline></video>
+      </div>
+    </div>
+
+    <div class="signaling">
+      <label>Local SDP (copy to remote):</label>
+      <textarea id="localSDP" readonly></textarea>
+      <label>Remote SDP (paste from other peer):</label>
+      <textarea id="remoteSDP"></textarea>
+      <div class="row">
+        <button id="applyRemoteSDPBtn">Apply Remote SDP</button>
+        <button id="clearSDPBtn">Clear SDPs</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h3>Chat (Data Channel)</h3>
+    <div id="chatLog" class="chatlog"></div>
+    <div class="row">
+      <input id="chatInput" placeholder="Type a message" />
+      <button id="sendBtn">Send</button>
+    </div>
+  </section>
+
+  <section class="card small muted">
+    <strong>Notes:</strong>
+    <ul>
+      <li>For quick testing open two tabs of this page on the same browser — BroadcastChannel will auto-send signaling between them.</li>
+      <li>To connect across the internet you must exchange the SDP text (offer/answer) manually or set up a simple signaling server later.</li>
+      <li>Works best in modern Chromium-based browsers and Firefox. Not supported in IE or very old browsers.</li>
+    </ul>
+  </section>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
